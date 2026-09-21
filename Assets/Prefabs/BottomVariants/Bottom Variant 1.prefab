@@ -8,21 +8,25 @@ PrefabInstance:
     serializedVersion: 3
     m_TransformParent: {fileID: 0}
     m_Modifications:
+    - target: {fileID: 4061559983652689919, guid: ac37dd529a5506d4c8ff241cc84fc37a, type: 3}
+      propertyPath: m_VersionIndex
+      value: 468
+      objectReference: {fileID: 0}
     - target: {fileID: 6919579538062206675, guid: ac37dd529a5506d4c8ff241cc84fc37a, type: 3}
       propertyPath: m_Name
-      value: Bottom
+      value: Bottom Variant 1
       objectReference: {fileID: 0}
     - target: {fileID: 7770452732467118254, guid: ac37dd529a5506d4c8ff241cc84fc37a, type: 3}
       propertyPath: m_LocalPosition.x
-      value: 0
+      value: 18
       objectReference: {fileID: 0}
     - target: {fileID: 7770452732467118254, guid: ac37dd529a5506d4c8ff241cc84fc37a, type: 3}
       propertyPath: m_LocalPosition.y
-      value: 0
+      value: 0.208
       objectReference: {fileID: 0}
     - target: {fileID: 7770452732467118254, guid: ac37dd529a5506d4c8ff241cc84fc37a, type: 3}
       propertyPath: m_LocalPosition.z
-      value: 0
+      value: 2.8
       objectReference: {fileID: 0}
     - target: {fileID: 7770452732467118254, guid: ac37dd529a5506d4c8ff241cc84fc37a, type: 3}
       propertyPath: m_LocalRotation.w
