@@ -11,16 +11,14 @@ public enum Stage
 }
 public class ChangePracticeStageUI : MonoBehaviour
 {
-    private Stage currentStage;
+    public Stage currentStage;
     private int maxStageCount = 3;
     [SerializeField] private TMP_Text stageText;
     [SerializeField] private Button prevButton;
     [SerializeField] private Button nextButton;
-    [SerializeField] private GameObject StageUI;
-    
-    [SerializeField] private List<GameObject> EnemysList = new();
-    [SerializeField] private Transform SpawnTransform;
 
+    public List<GameObject> enemyList = new();
+    
     private void Awake()
     {
         currentStage = Stage.FirstStage;
@@ -31,12 +29,18 @@ public class ChangePracticeStageUI : MonoBehaviour
     {
         prevButton.onClick.AddListener(PrevStage);
         nextButton.onClick.AddListener(NextStage);
+
+        if (PlayLogics.Instance != null)
+            PlayLogics.Instance.OnStartGame += SpawnEnemy;
     }
 
     private void OnDisable()
     {
         prevButton.onClick.RemoveListener(PrevStage);
         nextButton.onClick.RemoveListener(NextStage);
+
+        if (PlayLogics.Instance != null)
+            PlayLogics.Instance.OnStartGame -= SpawnEnemy;
     }
 
     public void PrevStage()
@@ -67,12 +71,16 @@ public class ChangePracticeStageUI : MonoBehaviour
 
     public void SpawnEnemy()
     {
-        if (EnemysList.Count <= 0)
+        if (enemyList.Count <= 0)
         {
             Debug.Log("List Count <= 0");
             return;
         }
 
-        GameObject enemy = Instantiate(EnemysList[(int)currentStage], SpawnTransform);
+        GameObject enemy = Instantiate(enemyList[(int)currentStage -1]);
+        Rigidbody enemyRb = enemy.transform.GetChild(0).GetComponent<Rigidbody>();
+        enemyRb.isKinematic = true;
+
+        PlayLogics.Instance.enemyObject = enemy;
     }
 }

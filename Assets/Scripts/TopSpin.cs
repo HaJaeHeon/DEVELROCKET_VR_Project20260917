@@ -1,3 +1,4 @@
+using System;
 using UnityEngine;
 using UnityEngine.XR.Interaction.Toolkit;
 using UnityEngine.XR.Interaction.Toolkit.Interactables;
@@ -61,6 +62,13 @@ public class TopSpin : MonoBehaviour
         spinRequested = false;
         Debug.Log("Release");
         gameObject.transform.rotation = Quaternion.Euler(new Vector3(180f, 0f, 0f));
+        rb.AddTorque(transform.up * acceleration, ForceMode.Impulse);
+
+        PlayLogics.Instance.userObject = this.gameObject;
+        PlayLogics.Instance.isShoot = true;
+    }
+    public void EnemySpin()
+    {
         rb.AddTorque(transform.up * acceleration, ForceMode.Impulse);
     }
 
