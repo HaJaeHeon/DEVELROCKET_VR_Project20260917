@@ -5,6 +5,7 @@ using UnityEngine;
 public class StadiumBound : MonoBehaviour
 {
     [SerializeField] private float exitConfirmTime = 0.2f;
+    [SerializeField] private GameType stadiumType;
 
     private BoxCollider boundary;
 
@@ -36,7 +37,7 @@ public class StadiumBound : MonoBehaviour
         if (ContainsWorldPoint(rb.worldCenterOfMass))
             yield break;
 
-        PlayLogics.Instance.TopExitedArena(rb.gameObject);
+        PlayLogics.Instance.TopExitedArena(rb.gameObject, stadiumType);
     }
 
     private bool ContainsWorldPoint(Vector3 worldPoint)

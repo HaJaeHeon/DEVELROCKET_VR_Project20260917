@@ -3,6 +3,12 @@ using System.Collections;
 using UnityEngine;
 using UnityEngine.UI;
 
+public enum GameType
+{
+    Practice,
+    Challenge,
+}
+
 [DefaultExecutionOrder(-100)]
 public class PlayLogics : MonoBehaviour
 {
@@ -27,6 +33,9 @@ public class PlayLogics : MonoBehaviour
 
     public Transform practiceTransfom;
     public Transform challengeTransform;
+
+    [SerializeField] private Transform practiceResultTransform;
+    [SerializeField] private Transform challengeResultTransform;
 
     [Header("Spin Over Judgment")]
     [SerializeField] private float stopAngularSpeed = 2f;
@@ -86,7 +95,7 @@ public class PlayLogics : MonoBehaviour
         if (enemyObject != null)
             enemyObject.transform.position = practiceTransfom.position;
 
-        StartCoroutine(WaitShoot());
+        StartCoroutine(WaitShoot(GameType.Practice));
     }
 
     public void StartChallenge()
@@ -105,10 +114,10 @@ public class PlayLogics : MonoBehaviour
         if (enemyObject != null)
             enemyObject.transform.position = challengeTransform.position;
 
-        StartCoroutine(WaitShoot());
+        StartCoroutine(WaitShoot(GameType.Challenge));
     }
 
-    IEnumerator WaitShoot()
+    IEnumerator WaitShoot(GameType currentType)
     {
         yield return new WaitUntil(() => isShoot);
 
@@ -128,7 +137,7 @@ public class PlayLogics : MonoBehaviour
 
         isSpinOver = false;
 
-        StartCoroutine(SpinOverCoroutine(userRb, enemyRb));
+        StartCoroutine(SpinOverCoroutine(userRb, enemyRb, currentType));
     }
 
     private bool IsLowSpin(Rigidbody rb)
@@ -140,7 +149,7 @@ public class PlayLogics : MonoBehaviour
         return spinSpeed < stopAngularSpeed;
     }
 
-    IEnumerator SpinOverCoroutine(Rigidbody userRb, Rigidbody enemyRb)
+    IEnumerator SpinOverCoroutine(Rigidbody userRb, Rigidbody enemyRb, GameType currentType)
     {
         yield return new WaitForSeconds(judgmentDelay);
 
@@ -181,6 +190,8 @@ public class PlayLogics : MonoBehaviour
                 Debug.Log("Player Lose");
             }
 
+            SetObjectDisplay(userObject, currentType);
+
             break;
         }
 
@@ -193,7 +204,7 @@ public class PlayLogics : MonoBehaviour
         SpinOver();
     }
 
-    public void TopExitedArena(GameObject top)
+    public void TopExitedArena(GameObject top, GameType stadiumType)
     {
         if (isSpinOver)
             return;
@@ -212,6 +223,8 @@ public class PlayLogics : MonoBehaviour
             return;
         }
 
+        SetObjectDisplay(userObject, stadiumType);
+
         SpinOver();
     }
 
@@ -224,5 +237,13 @@ public class PlayLogics : MonoBehaviour
         isPractice = false;
         isChallenge = false;
         OnFinishGame?.Invoke();
+    }
+
+    private void SetObjectDisplay(GameObject obj, GameType currentType)
+    {
+        if (currentType == GameType.Practice)
+            obj.transform.position = practiceResultTransform.position;
+        else
+            obj.transform.position = challengeResultTransform.position;
     }
 }
