@@ -31,7 +31,7 @@ public class ChangePracticeStageUI : MonoBehaviour
         nextButton.onClick.AddListener(NextStage);
 
         if (PlayLogics.Instance != null)
-            PlayLogics.Instance.OnStartGame += SpawnEnemy;
+            PlayLogics.Instance.OnStartPracticeGame += SpawnEnemy;
     }
 
     private void OnDisable()
@@ -40,7 +40,7 @@ public class ChangePracticeStageUI : MonoBehaviour
         nextButton.onClick.RemoveListener(NextStage);
 
         if (PlayLogics.Instance != null)
-            PlayLogics.Instance.OnStartGame -= SpawnEnemy;
+            PlayLogics.Instance.OnStartPracticeGame -= SpawnEnemy;
     }
 
     public void PrevStage()

@@ -17,6 +17,8 @@ public class TopSpin : MonoBehaviour
         if (rb == null)
             rb = GetComponent<Rigidbody>();
 
+        rb.isKinematic = true;
+
         if (grabInteractable == null)
             grabInteractable = GetComponent<XRGrabInteractable>();
 
@@ -60,6 +62,7 @@ public class TopSpin : MonoBehaviour
             return;
 
         spinRequested = false;
+        rb.isKinematic = false;
         Debug.Log("Release");
         gameObject.transform.rotation = Quaternion.Euler(new Vector3(180f, 0f, 0f));
         rb.AddTorque(transform.up * acceleration, ForceMode.Impulse);

@@ -24,7 +24,8 @@ public class PlayLogics : MonoBehaviour
     public Button practiceButton;
     public Button challengeButton;
 
-    public Action OnStartGame;
+    public Action OnStartPracticeGame;
+    public Action OnStartChallengeGame;
     public Action OnFinishGame;
 
     public bool isPractice;
@@ -49,11 +50,12 @@ public class PlayLogics : MonoBehaviour
     [SerializeField] private float judgmentDelay = 0.5f;
 
     [SerializeField] private GameResult resultUIController;
+    [SerializeField] private ChallengeMode challengeMode;
 
 
     private void Awake()
     {
-        if(instance != null )
+        if (instance != null)
         {
             Destroy(gameObject);
             return;
@@ -106,7 +108,7 @@ public class PlayLogics : MonoBehaviour
         isChallenge = false;
         isShoot = false;
 
-        OnStartGame?.Invoke();
+        OnStartPracticeGame?.Invoke();
 
         if (enemyObject != null)
             enemyObject.transform.position = practiceTransfom.position;
@@ -116,7 +118,7 @@ public class PlayLogics : MonoBehaviour
 
     public void StartChallenge()
     {
-        if (isChallenge || isChallenge)
+        if (isPractice || isChallenge)
             return;
 
         InitObjects();
@@ -125,7 +127,7 @@ public class PlayLogics : MonoBehaviour
         isChallenge = true;
         isShoot = false;
 
-        OnStartGame?.Invoke();
+        OnStartChallengeGame?.Invoke();
 
         if (enemyObject != null)
             enemyObject.transform.position = challengeTransform.position;
@@ -137,7 +139,7 @@ public class PlayLogics : MonoBehaviour
     {
         yield return new WaitUntil(() => isShoot);
 
-        if(enemyObject == null || userObject == null)
+        if (enemyObject == null || userObject == null)
         {
             Debug.Log($"{enemyObject} is null && {userObject} is null");
             yield break;
@@ -171,7 +173,7 @@ public class PlayLogics : MonoBehaviour
 
         float userLowSpinTime = 0f;
         float enemyLowSpinTime = 0f;
-
+        
         while (!isSpinOver)
         {
             yield return new WaitForFixedUpdate();
@@ -214,6 +216,8 @@ public class PlayLogics : MonoBehaviour
             SetObjectDisplay(userRb.gameObject, currentType);
             resultUIController.ShowResultUI(currentType, currentResult);
 
+            AddRoundCount(currentType, currentResult);
+
             break;
         }
 
@@ -221,7 +225,7 @@ public class PlayLogics : MonoBehaviour
             yield break;
 
         if (enemyRb != null)
-            Destroy(enemyRb.gameObject);
+            Destroy(enemyRb.gameObject.transform.root.gameObject);
 
         SpinOver();
     }
@@ -246,14 +250,17 @@ public class PlayLogics : MonoBehaviour
         }
         else
         {
-            currentResult = Result.PlayerWin;
+            Debug.Log("???");
+            return;
         }
 
-        SetObjectDisplay(obj, stadiumType);
+        SetObjectDisplay(userObject, stadiumType);
         resultUIController.ShowResultUI(stadiumType, currentResult);
 
         if (enemyObject != null)
-            Destroy(enemyObject);
+            Destroy(enemyObject.transform.root.gameObject);
+
+        AddRoundCount(stadiumType, currentResult);
 
         SpinOver();
     }
@@ -276,10 +283,22 @@ public class PlayLogics : MonoBehaviour
         Rigidbody rb = obj.GetComponent<Rigidbody>();
         rb.linearVelocity = Vector3.zero;
         rb.angularVelocity = Vector3.zero;
+        rb.isKinematic = true;
 
         if (currentType == GameType.Practice)
             obj.transform.position = practiceResultTransform.position;
         else
             obj.transform.position = challengeResultTransform.position;
+    }
+
+    private void AddRoundCount(GameType type, Result result)    
+    {
+        if (type == GameType.Challenge && result == Result.PlayerWin)
+        {
+            challengeMode.CurrentRound++;
+        }
+        else
+            return;
+
     }
 }
