@@ -22,6 +22,7 @@ public class ClearUI : MonoBehaviour
     public void KeepPlaying()
     {
         mode.InitCurrentRound();
+        mode.ChangeRountText();
         gameObject.SetActive(false);
     }
     public void ExitGame()

@@ -35,7 +35,7 @@ public class ChallengeMode : MonoBehaviour
             maxRound = stageUI.enemyList.Count;
         }
 
-        currentRound = 1;
+        InitCurrentRound();
 
         clearUI.gameObject.SetActive(false);
     }
@@ -52,6 +52,7 @@ public class ChallengeMode : MonoBehaviour
     public void InitCurrentRound()
     {
         currentRound = 1;
+        ChangeRountText();
     }
 
     public void SpawnEnemy()
@@ -80,5 +81,10 @@ public class ChallengeMode : MonoBehaviour
     private void GameClear()
     {
         clearUI.gameObject.SetActive(true);
+    }
+
+    public void ChangeRountText()
+    {
+        challengeRoundText.text = $"{currentRound} / {maxRound}";
     }
 }

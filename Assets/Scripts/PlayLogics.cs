@@ -243,7 +243,7 @@ public class PlayLogics : MonoBehaviour
             currentResult = Result.PlayerLose;
         }
         else if (enemyObject != null &&
-                 obj == enemyObject.transform.GetChild(0).gameObject)
+         obj == enemyObject.transform.GetChild(0).gameObject)
         {
             Debug.Log("Enemy Lose: 경기장 이탈");
             currentResult = Result.PlayerWin;
@@ -251,6 +251,7 @@ public class PlayLogics : MonoBehaviour
         else
         {
             Debug.Log("???");
+            currentResult = Result.PlayerWin;
             return;
         }
 

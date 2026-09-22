@@ -399,7 +399,7 @@ GameObject:
   - component: {fileID: 31910281}
   - component: {fileID: 31910286}
   m_Layer: 5
-  m_Name: Canvas
+  m_Name: ClearCanvas
   m_TagString: Untagged
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
@@ -521,7 +521,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::ClearUI
   keepPlayingButton: {fileID: 453034866}
   exitGameButton: {fileID: 276735120}
-  mode: {fileID: 0}
+  mode: {fileID: 767153489}
 --- !u!1001 &44714190
 PrefabInstance:
   m_ObjectHideFlags: 0
@@ -536,7 +536,11 @@ PrefabInstance:
       objectReference: {fileID: 724769135}
     - target: {fileID: 589863105867273394, guid: f096cba24721eed468b5269611a86b1b, type: 3}
       propertyPath: m_VersionIndex
-      value: 471
+      value: 477
+      objectReference: {fileID: 0}
+    - target: {fileID: 908758131902182146, guid: f096cba24721eed468b5269611a86b1b, type: 3}
+      propertyPath: m_Mass
+      value: 3
       objectReference: {fileID: 0}
     - target: {fileID: 3092072717314040071, guid: f096cba24721eed468b5269611a86b1b, type: 3}
       propertyPath: m_Mesh
@@ -1627,7 +1631,11 @@ PrefabInstance:
       objectReference: {fileID: 1555678309}
     - target: {fileID: 589863105867273394, guid: 438d4ece84a3677468a91d6edffeecbe, type: 3}
       propertyPath: m_VersionIndex
-      value: 471
+      value: 477
+      objectReference: {fileID: 0}
+    - target: {fileID: 908758131902182146, guid: 438d4ece84a3677468a91d6edffeecbe, type: 3}
+      propertyPath: m_Mass
+      value: 3
       objectReference: {fileID: 0}
     - target: {fileID: 3092072717314040071, guid: 438d4ece84a3677468a91d6edffeecbe, type: 3}
       propertyPath: m_Mesh
@@ -2506,7 +2514,11 @@ PrefabInstance:
       objectReference: {fileID: 1560267051}
     - target: {fileID: 589863105867273394, guid: bae4c728cc0513944838c1cf5d5edd80, type: 3}
       propertyPath: m_VersionIndex
-      value: 471
+      value: 477
+      objectReference: {fileID: 0}
+    - target: {fileID: 908758131902182146, guid: bae4c728cc0513944838c1cf5d5edd80, type: 3}
+      propertyPath: m_Mass
+      value: 3
       objectReference: {fileID: 0}
     - target: {fileID: 3092072717314040071, guid: bae4c728cc0513944838c1cf5d5edd80, type: 3}
       propertyPath: m_Mesh
@@ -2579,7 +2591,11 @@ PrefabInstance:
       objectReference: {fileID: 1503387700}
     - target: {fileID: 589863105867273394, guid: 554e947f4f8df5d4cb5025f986adf918, type: 3}
       propertyPath: m_VersionIndex
-      value: 471
+      value: 477
+      objectReference: {fileID: 0}
+    - target: {fileID: 908758131902182146, guid: 554e947f4f8df5d4cb5025f986adf918, type: 3}
+      propertyPath: m_Mass
+      value: 3
       objectReference: {fileID: 0}
     - target: {fileID: 3092072717314040071, guid: 554e947f4f8df5d4cb5025f986adf918, type: 3}
       propertyPath: m_Mesh
@@ -5163,7 +5179,11 @@ PrefabInstance:
       objectReference: {fileID: 153563121}
     - target: {fileID: 589863105867273394, guid: d84e0e514d4036d4cb8e66940a7e250b, type: 3}
       propertyPath: m_VersionIndex
-      value: 471
+      value: 477
+      objectReference: {fileID: 0}
+    - target: {fileID: 908758131902182146, guid: d84e0e514d4036d4cb8e66940a7e250b, type: 3}
+      propertyPath: m_Mass
+      value: 3
       objectReference: {fileID: 0}
     - target: {fileID: 3092072717314040071, guid: d84e0e514d4036d4cb8e66940a7e250b, type: 3}
       propertyPath: m_Mesh
@@ -19431,12 +19451,16 @@ PrefabInstance:
       objectReference: {fileID: 1492658603}
     - target: {fileID: 589863105867273394, guid: fccddc3b7a81cf04baf8164df62f5b01, type: 3}
       propertyPath: m_VersionIndex
-      value: 471
+      value: 477
+      objectReference: {fileID: 0}
+    - target: {fileID: 908758131902182146, guid: fccddc3b7a81cf04baf8164df62f5b01, type: 3}
+      propertyPath: m_Mass
+      value: 3
       objectReference: {fileID: 0}
     - target: {fileID: 3092072717314040071, guid: fccddc3b7a81cf04baf8164df62f5b01, type: 3}
       propertyPath: m_Mesh
       value: 
-      objectReference: {fileID: 0}
+      objectReference: {fileID: 1492658603}
     - target: {fileID: 5797640125259113886, guid: fccddc3b7a81cf04baf8164df62f5b01, type: 3}
       propertyPath: m_Name
       value: Bottom Variant
@@ -19484,7 +19508,7 @@ PrefabInstance:
     - target: {fileID: 7047676832587954747, guid: fccddc3b7a81cf04baf8164df62f5b01, type: 3}
       propertyPath: m_Mesh
       value: 
-      objectReference: {fileID: 0}
+      objectReference: {fileID: 1492658603}
     m_RemovedComponents: []
     m_RemovedGameObjects: []
     m_AddedGameObjects: []
