@@ -123,7 +123,7 @@ BoxCollider:
   m_PrefabInstance: {fileID: 0}
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 4038092314292116971}
-  m_Material: {fileID: 0}
+  m_Material: {fileID: 13400000, guid: c7341701efd56be45be3ff08ccbf5ee7, type: 2}
   m_IncludeLayers:
     serializedVersion: 2
     m_Bits: 0
@@ -397,7 +397,7 @@ MeshCollider:
   m_PrefabInstance: {fileID: 0}
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 6679939626773800943}
-  m_Material: {fileID: 0}
+  m_Material: {fileID: 13400000, guid: c7341701efd56be45be3ff08ccbf5ee7, type: 2}
   m_IncludeLayers:
     serializedVersion: 2
     m_Bits: 0
@@ -601,8 +601,8 @@ Rigidbody:
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 8900280159424264684}
   serializedVersion: 5
-  m_Mass: 3
-  m_LinearDamping: 0
+  m_Mass: 5
+  m_LinearDamping: 0.3
   m_AngularDamping: 0.05
   m_CenterOfMass: {x: 0, y: 0, z: 0}
   m_InertiaTensor: {x: 1, y: 1, z: 1}

@@ -9,6 +9,12 @@ public enum GameType
     Challenge,
 }
 
+public enum Result
+{
+    PlayerWin,
+    PlayerLose,
+}
+
 [DefaultExecutionOrder(-100)]
 public class PlayLogics : MonoBehaviour
 {
@@ -42,6 +48,8 @@ public class PlayLogics : MonoBehaviour
     [SerializeField] private float stopDuration = 0.8f;
     [SerializeField] private float judgmentDelay = 0.5f;
 
+    [SerializeField] private GameResult resultUIController;
+
 
     private void Awake()
     {
@@ -71,6 +79,14 @@ public class PlayLogics : MonoBehaviour
     {
         practiceButton.onClick.RemoveListener(StartPractice);
         challengeButton.onClick.RemoveListener(StartChallenge);
+    }
+
+    private void Start()
+    {
+        if (resultUIController == null)
+        {
+            Debug.Log("ResultUIController is null");
+        }
     }
 
     private void InitObjects()
@@ -174,23 +190,29 @@ public class PlayLogics : MonoBehaviour
             bool userStopped = userLowSpinTime >= stopDuration;
             bool enemyStopped = enemyLowSpinTime >= stopDuration;
 
+            Result currentResult;
+
             if (!userStopped && !enemyStopped)
                 continue;
 
             if (userStopped && enemyStopped)
             {
                 Debug.Log("Draw");
+                currentResult = Result.PlayerWin;
             }
             else if (enemyStopped)
             {
                 Debug.Log("Enemy Lose");
+                currentResult = Result.PlayerWin;
             }
             else
             {
                 Debug.Log("Player Lose");
+                currentResult = Result.PlayerLose;
             }
 
-            SetObjectDisplay(userObject, currentType);
+            SetObjectDisplay(userRb.gameObject, currentType);
+            resultUIController.ShowResultUI(currentType, currentResult);
 
             break;
         }
@@ -204,26 +226,34 @@ public class PlayLogics : MonoBehaviour
         SpinOver();
     }
 
-    public void TopExitedArena(GameObject top, GameType stadiumType)
+    public void TopExitedArena(GameObject obj, GameType stadiumType)
     {
         if (isSpinOver)
             return;
 
-        if (top == userObject)
+        Result currentResult;
+
+        if (obj == userObject)
         {
             Debug.Log("Player Lose: 경기장 이탈");
+            currentResult = Result.PlayerLose;
         }
         else if (enemyObject != null &&
-                 top == enemyObject.transform.GetChild(0).gameObject)
+                 obj == enemyObject.transform.GetChild(0).gameObject)
         {
             Debug.Log("Enemy Lose: 경기장 이탈");
+            currentResult = Result.PlayerWin;
         }
         else
         {
-            return;
+            currentResult = Result.PlayerWin;
         }
 
-        SetObjectDisplay(userObject, stadiumType);
+        SetObjectDisplay(obj, stadiumType);
+        resultUIController.ShowResultUI(stadiumType, currentResult);
+
+        if (enemyObject != null)
+            Destroy(enemyObject);
 
         SpinOver();
     }
@@ -241,6 +271,12 @@ public class PlayLogics : MonoBehaviour
 
     private void SetObjectDisplay(GameObject obj, GameType currentType)
     {
+        Debug.Log($"{obj.name} / {currentType}");
+
+        Rigidbody rb = obj.GetComponent<Rigidbody>();
+        rb.linearVelocity = Vector3.zero;
+        rb.angularVelocity = Vector3.zero;
+
         if (currentType == GameType.Practice)
             obj.transform.position = practiceResultTransform.position;
         else
